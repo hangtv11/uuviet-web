@@ -1,0 +1,330 @@
+﻿/* CSS chỉ áp dụng cho section bản đồ học bổng Đài Loan */
+.scholarship-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 60px 0;
+    position: relative;
+}
+
+    .scholarship-section .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .scholarship-section .section-title {
+        text-align: center;
+        color: white;
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 50px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .scholarship-section .map-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .scholarship-section .map-visual {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .scholarship-section .taiwan-map {
+        width: 300px;
+        height: 400px;
+        background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+        border-radius: 50px 50px 20px 50px;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+        overflow: hidden;
+    }
+
+        .scholarship-section .taiwan-map::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 15%;
+            right: 15%;
+            bottom: 20%;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+            background-size: 300% 300%;
+            animation: gradientShift 6s ease infinite;
+            border-radius: 40px 40px 15px 40px;
+        }
+
+@@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.scholarship-section .map-regions {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.scholarship-section .region {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+    .scholarship-section .region:hover {
+        transform: scale(1.2);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+@@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.scholarship-section .region.north {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.scholarship-section .region.central {
+    background: linear-gradient(45deg, #4834d4, #686de0);
+    top: 45%;
+    left: 45%;
+}
+
+.scholarship-section .region.south {
+    background: linear-gradient(45deg, #00d2d3, #01a3a4);
+    top: 70%;
+    left: 55%;
+}
+
+.scholarship-section .info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.scholarship-section .region-info {
+    background: linear-gradient(135deg, #f6f9fc 0%, #ffffff 100%);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    border-left: 5px solid;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    .scholarship-section .region-info:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .scholarship-section .region-info.north-info {
+        border-left-color: #ff6b6b;
+    }
+
+    .scholarship-section .region-info.central-info {
+        border-left-color: #4834d4;
+    }
+
+    .scholarship-section .region-info.south-info {
+        border-left-color: #00d2d3;
+    }
+
+.scholarship-section .region-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.scholarship-section .region-icon {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.scholarship-section .north-info .region-icon {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+}
+
+.scholarship-section .central-info .region-icon {
+    background: linear-gradient(45deg, #4834d4, #686de0);
+}
+
+.scholarship-section .south-info .region-icon {
+    background: linear-gradient(45deg, #00d2d3, #01a3a4);
+}
+
+.scholarship-section .region-name {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.scholarship-section .scholarship-count {
+    font-size: 1rem;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.scholarship-section .floating-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.scholarship-section .floating-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    animation: float 4s ease-in-out infinite;
+}
+
+    .scholarship-section .floating-dot:nth-child(1) {
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .scholarship-section .floating-dot:nth-child(2) {
+        top: 60%;
+        left: 20%;
+        animation-delay: 1s;
+    }
+
+    .scholarship-section .floating-dot:nth-child(3) {
+        top: 30%;
+        right: 15%;
+        animation-delay: 2s;
+    }
+
+@@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Responsive */
+@@media (max-width: 768px) {
+    .scholarship-section .map-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .scholarship-section .section-title {
+        font-size: 2rem;
+    }
+
+    .scholarship-section .taiwan-map {
+        width: 250px;
+        height: 320px;
+    }
+
+    .scholarship-section .region {
+        width: 35px;
+        height: 35px;
+        font-size: 11px;
+    }
+
+    .scholarship-section .region-name {
+        font-size: 1.2rem;
+    }
+}
+
+@@media (max-width: 480px) {
+    .scholarship-section {
+        padding: 40px 0;
+    }
+
+        .scholarship-section .container {
+            padding: 0 15px;
+        }
+
+        .scholarship-section .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .scholarship-section .map-container {
+            padding: 15px;
+            gap: 20px;
+        }
+
+        .scholarship-section .taiwan-map {
+            width: 200px;
+            height: 280px;
+        }
+
+        .scholarship-section .region {
+            width: 30px;
+            height: 30px;
+            font-size: 10px;
+        }
+
+        .scholarship-section .info-panel {
+            gap: 15px;
+        }
+
+        .scholarship-section .region-info {
+            padding: 20px;
+        }
+
+        .scholarship-section .region-name {
+            font-size: 1.1rem;
+        }
+
+        .scholarship-section .scholarship-count {
+            font-size: 0.9rem;
+        }
+}

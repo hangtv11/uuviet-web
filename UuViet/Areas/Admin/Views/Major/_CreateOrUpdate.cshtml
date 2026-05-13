@@ -1,0 +1,124 @@
+﻿<!-- Modal -->
+<div id="postConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div id="modalContent" class="relative bg-slate-50 dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-6xl h-[90vh] modal-scale-enter flex flex-col ring-1 ring-slate-900/5">
+
+        <!-- Header của Modal --><script src="~/js/login.js"></script>
+        <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-700 flex-shrink-0">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-100 dark:bg-indigo-500/20 p-2 rounded-lg">
+                    <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                    Soạn bài viết
+                </h3>
+            </div>
+            <button type="button" id="closeModalBtn" class="text-slate-400 bg-transparent hover:bg-slate-200 hover:text-slate-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-slate-700 dark:hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+            </button>
+        </div>
+
+        <!-- Body của Modal -->
+        <div class="p-6 space-y-6 overflow-y-auto flex-grow custom-scrollbar">
+            <form id="postConfigForm" class="space-y-6">
+                <!-- Phần thông tin chung và ảnh bìa -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <!-- Cột trái: Thông tin bài viết -->
+                    <div class="lg:col-span-3 space-y-4">
+                        <div>
+                            <label for="title" class="block mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">Tên ngành học <span class="text-red-500">*</span></label>
+                            <input type="text" name="title" id="title" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5 dark:bg-slate-800 dark:border-slate-600 dark:placeholder-slate-400 dark:text-white transition"
+                            placeholder="Nhập tên ngành học..." required>
+                 
+                            <input type="hidden" name="id" id="id" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5 dark:bg-slate-800 dark:border-slate-600 dark:placeholder-slate-400 dark:text-white transition" >
+                        </div>
+
+                 @*        <div>
+                            <label for="category" class="block mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">Nhóm ngành học <span class="text-red-500">*</span></label>
+                            <select id="category"
+                                    multiple
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5
+                                        dark:bg-slate-800 dark:border-slate-600 dark:placeholder-slate-400 dark:text-white transition">
+                                <option value="news">Tin tức</option>
+                                <option value="guide">Hướng dẫn</option>
+                                <option value="event">Sự kiện</option>
+                                <option value="review">Đánh giá</option>
+                            </select>
+                        </div> *@
+                        <div>
+                            <label for="status" class="block mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">Trạng thái <span class="text-red-500">*</span></label>
+                            <select id="status"
+                                    class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5
+                                        dark:bg-slate-800 dark:border-slate-600 dark:placeholder-slate-400 dark:text-white transition">
+                                <option value="0">Bản nháp</option>
+                                <option value="1">Đã xuất bản</option>
+                                <option value="2">Ẩn</option>
+                            </select>
+                        </div>
+
+
+                        <div class ="grid grid-cols-1 md:grid-cols-2 gap-4">
+                         
+                            <div>
+                                <label for="duration_time" class="block mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">Thời gian học</label>
+                                <input type="text" id="duration_time" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5 dark:bg-slate-800 dark:border-slate-600 dark:text-white transition">
+                            </div>
+                            <div>
+                                <label for="deadline" class="block mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">Ngày hết hạn</label>
+                                <input type="datetime-local" id="deadline" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5 dark:bg-slate-800 dark:border-slate-600 dark:text-white transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="slug" class="block mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">Slug <span class="text-red-500">*</span></label>
+                            <input type="text" name="slug" id="slug" class="bg-white border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5 dark:bg-slate-800 dark:border-slate-600 dark:placeholder-slate-400 dark:text-white transition"
+                                   placeholder="Nhập slug của trường học..." required>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Ảnh bìa -->
+                    <div class="lg:col-span-1">
+                        <label class="block mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">Ảnh về ngành học</label>
+                        <div id="imageUploader" class="relative flex flex-col items-center justify-center w-full h-48 border-2 border-slate-300 border-dashed rounded-lg cursor-pointer bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:border-slate-600 dark:hover:border-slate-500 dark:hover:bg-slate-700 transition">
+                            <div id="imageUploadPrompt" class="flex flex-col items-center justify-center pt-5 pb-6">
+                                <svg class="w-8 h-8 mb-4 text-slate-500 dark:text-slate-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2" />
+                                </svg>
+                                <p class="mb-2 text-sm text-slate-500 dark:text-slate-400"><span class="font-semibold">Nhấn để tải lên</span></p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">PNG, JPG or GIF (MAX. 800x400px)</p>
+                            </div>
+                            <img id="imagePreview" src="" class="hidden absolute w-full h-full object-cover rounded-lg" alt="Xem trước ảnh bìa" />
+                            <button type="button" id="removeImageBtn" class="hidden absolute top-2 right-2 z-10 bg-white/70 dark:bg-black/70 rounded-full p-1 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-black">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                            </button>
+                            <input id="coverImage" type="file" class="hidden" accept="image/png, image/jpeg, image/gif">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phần nội dung bài viết -->
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">Miêu tả về ngành học <span class="text-red-500">*</span></label>
+                    <div class="bg-white dark:bg-slate-800 rounded-lg border border-slate-300 dark:border-slate-600">
+
+                        <div id="editor-excep" class="h-full"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer của Modal -->
+        <div class="flex items-center justify-end p-4 space-x-3 border-t border-slate-200 dark:border-slate-700 flex-shrink-0 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm rounded-b-2xl">
+            <button id="cancelBtn" type="button" class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-slate-700 bg-transparent rounded-lg hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-400 dark:text-slate-300 dark:hover:bg-slate-700 dark:focus:ring-slate-600 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                Hủy
+            </button>
+            <button id="saveChangesBtn" type="button" class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-center text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 focus:ring-2 focus:ring-offset-2 focus:outline-none focus:ring-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-600 dark:focus:ring-indigo-800 transition-all duration-200 shadow-md hover:shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                </svg>
+                Lưu
+            </button>
+        </div>
+    </div>
+</div>

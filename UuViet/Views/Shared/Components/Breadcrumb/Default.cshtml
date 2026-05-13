@@ -1,0 +1,55 @@
+@model List<UuViet.Models.BreadcrumbModel>
+
+@* <nav class="bg-gray-100/50 py-3">
+    <div class="container mx-auto px-4">
+        <ol class="flex flex-wrap items-center space-x-2 text-sm">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var item = Model[i];
+                if (i > 0)
+                {
+                    <li class="text-gray-500">
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </li>
+                }
+                <li>
+                    @if (item.IsActive)
+                    {
+                        <span class="text-blue-600 font-medium">@item.Text</span>
+                    }
+                    else
+                    {
+                        <a href="@item.Url" class="text-gray-600 hover:text-blue-600 transition-colors">@item.Text</a>
+                    }
+                </li>
+            }
+        </ol>
+    </div>
+</nav> *@
+
+<nav class="bg-gray-100/50 py-3">
+    <div class="container mx-auto px-4">
+            <ol class="flex flex-wrap items-center space-x-2 text-sm">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var item = Model[i];
+
+                if (!item.IsActive)
+                {
+                    <li>
+                        <a href="@item.Url" class="hover:text-blue-600">
+                            @item.Title
+                        </a>
+                    </li>
+                    <li>/</li>
+                }
+                else
+                {
+                    <li class="text-gray-900 font-medium">
+                        @item.Title
+                    </li>
+                }
+            }
+        </ol>
+    </div>
+</nav>

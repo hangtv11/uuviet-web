@@ -1,0 +1,252 @@
+﻿<link rel="stylesheet" href="/css/commonshow.css">
+
+<!-- ═══════════════════════════════
+     FILTER MODAL
+═══════════════════════════════ -->
+<div id="filterBackdrop" onclick="closeFilter()"></div>
+
+<div id="filterModal" role="dialog" aria-modal="true">
+
+    <!-- Handle -->
+    <div class="w-10 h-1 bg-gray-200 rounded-full mx-auto mt-3 flex-shrink-0"></div>
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 flex-shrink-0">
+        <div class="flex items-center gap-2">
+            <span class="text-lg font-bold" style="color:var(--brand-brown)">Bộ lọc</span>
+            <span id="fpCount" class="hidden text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                  style="background:var(--brand-soft-orange);color:var(--brand-orange)">0 đang bật</span>
+        </div>
+        <button onclick="closeFilter()"
+                class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded-full bg-gray-50 text-gray-500 text-sm hover:bg-red-50 hover:border-red-200 hover:text-red-500 transition-all">
+            ✕
+        </button>
+    </div>
+
+    <!-- Body -->
+    <div class="overflow-y-auto flex-1">
+
+        <!-- Quốc gia -->
+        <div class="border-b border-gray-100">
+            <button class="w-full flex items-center justify-between px-5 py-3.5 hover:bg-gray-50 transition-colors" onclick="toggleSection('s1')">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Quốc gia / khu vực</span>
+                <span class="fp-arrow text-[11px] text-gray-400" id="arr-s1">▾</span>
+            </button>
+            <div class="fp-body px-5 pb-4" id="s1">
+                <div class="flex flex-wrap gap-1.5" id="regionChips">
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all active" data-v="all" onclick="chipClick('region',this)">Tất cả</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="tw" onclick="chipClick('region',this)">🇹🇼 Đài Loan</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="jp" onclick="chipClick('region',this)">🇯🇵 Nhật</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="kr" onclick="chipClick('region',this)">🇰🇷 Hàn Quốc</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="us" onclick="chipClick('region',this)">🇺🇸 Mỹ</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="au" onclick="chipClick('region',this)">🇦🇺 Úc</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="sg" onclick="chipClick('region',this)">🇸🇬 Singapore</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bậc học -->
+        <div class="border-b border-gray-100">
+            <button class="w-full flex items-center justify-between px-5 py-3.5 hover:bg-gray-50 transition-colors" onclick="toggleSection('s2')">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Bậc học</span>
+                <span class="fp-arrow text-[11px] text-gray-400" id="arr-s2">▾</span>
+            </button>
+            <div class="fp-body px-5 pb-4" id="s2">
+                <div class="flex flex-wrap gap-1.5 mb-3" id="levelChips">
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all active" data-v="all" onclick="chipClick('level',this)">Tất cả</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="dh" onclick="chipClick('level',this)">Đại học</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="th" onclick="chipClick('level',this)">Thạc sĩ</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="ts" onclick="chipClick('level',this)">Tiến sĩ</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="nn" onclick="chipClick('level',this)">Ngôn ngữ</button>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-3.5 h-3.5 rounded"><span class="text-sm text-gray-700">Toàn thời gian</span></label>
+                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-3.5 h-3.5 rounded"><span class="text-sm text-gray-700">Bán thời gian</span></label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loại học bổng -->
+        <div class="border-b border-gray-100">
+            <button class="w-full flex items-center justify-between px-5 py-3.5 hover:bg-gray-50 transition-colors" onclick="toggleSection('s3')">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Loại học bổng</span>
+                <span class="fp-arrow text-[11px] text-gray-400" id="arr-s3">▾</span>
+            </button>
+            <div class="fp-body px-5 pb-4" id="s3">
+                <div class="flex flex-col gap-2">
+                    <label class="flex items-center justify-between cursor-pointer"><div class="flex items-center gap-2"><input type="checkbox" class="w-3.5 h-3.5 rounded"><span class="text-sm text-gray-700">Toàn phần (100%)</span></div><span class="text-[11px] text-gray-400">142</span></label>
+                    <label class="flex items-center justify-between cursor-pointer"><div class="flex items-center gap-2"><input type="checkbox" class="w-3.5 h-3.5 rounded"><span class="text-sm text-gray-700">Một phần (50–99%)</span></div><span class="text-[11px] text-gray-400">310</span></label>
+                    <label class="flex items-center justify-between cursor-pointer"><div class="flex items-center gap-2"><input type="checkbox" class="w-3.5 h-3.5 rounded"><span class="text-sm text-gray-700">Chính phủ (MOE/ICDF)</span></div><span class="text-[11px] text-gray-400">89</span></label>
+                    <label class="flex items-center justify-between cursor-pointer"><div class="flex items-center gap-2"><input type="checkbox" class="w-3.5 h-3.5 rounded"><span class="text-sm text-gray-700">Học bổng trường</span></div><span class="text-[11px] text-gray-400">520</span></label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ngành học -->
+        <div class="border-b border-gray-100">
+            <button class="w-full flex items-center justify-between px-5 py-3.5 hover:bg-gray-50 transition-colors" onclick="toggleSection('s4')">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Ngành học</span>
+                <span class="fp-arrow open text-[11px] text-gray-400" id="arr-s4">▾</span>
+            </button>
+            <div class="fp-body px-5 pb-4" id="s4">
+                <div class="flex flex-wrap gap-1.5" id="majorChips">
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all active" data-v="all" onclick="chipClick('major',this)">Tất cả</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="cntt" onclick="chipClick('major',this)">CNTT & AI</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="kt" onclick="chipClick('major',this)">Kỹ thuật</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="kinh" onclick="chipClick('major',this)">Kinh doanh</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="ngon" onclick="chipClick('major',this)">Ngôn ngữ</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="yte" onclick="chipClick('major',this)">Y tế</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="nt" onclick="chipClick('major',this)">Nghệ thuật</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Học phí -->
+        <div class="border-b border-gray-100">
+            <button class="w-full flex items-center justify-between px-5 py-3.5 hover:bg-gray-50 transition-colors" onclick="toggleSection('s5')">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Học phí / năm (USD)</span>
+                <span class="fp-arrow text-[11px] text-gray-400" id="arr-s5">▾</span>
+            </button>
+            <div class="fp-body px-5 pb-4" id="s5">
+                <div class="flex justify-between mb-2">
+                    <span class="text-[11px] text-gray-500">Tối đa: <strong class="text-gray-800" id="feeOut">$60,000</strong></span>
+                </div>
+                <input type="range" class="w-full cursor-pointer" id="feeRange" min="0" max="60000" step="1000" value="60000" oninput="updateFee(this.value)">
+                <label class="flex items-center gap-2 cursor-pointer mt-3">
+                    <input type="checkbox" class="w-3.5 h-3.5 rounded">
+                    <span class="text-sm text-gray-700">Miễn học phí hoàn toàn</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Deadline -->
+        <div class="border-b border-gray-100">
+            <button class="w-full flex items-center justify-between px-5 py-3.5 hover:bg-gray-50 transition-colors" onclick="toggleSection('s6')">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Deadline nộp hồ sơ</span>
+                <span class="fp-arrow text-[11px] text-gray-400" id="arr-s6">▾</span>
+            </button>
+            <div class="fp-body px-5 pb-4" id="s6">
+                <div class="flex flex-wrap gap-1.5" id="deadlineChips">
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all active" data-v="all" onclick="chipClick('deadline',this)">Tất cả</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="1m" onclick="chipClick('deadline',this)">1 tháng tới</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="3m" onclick="chipClick('deadline',this)">3 tháng tới</button>
+                    <button class="chip text-[11px] px-3 py-1.5 rounded-full border border-gray-200 bg-white text-gray-500 transition-all" data-v="6m" onclick="chipClick('deadline',this)">6 tháng tới</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hashtag -->
+        <div class="border-b border-gray-100">
+            <button class="w-full flex items-center justify-between px-5 py-3.5 hover:bg-gray-50 transition-colors" onclick="toggleSection('s7')">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Hashtag chủ đề</span>
+                <span class="fp-arrow text-[11px] text-gray-400" id="arr-s7">▾</span>
+            </button>
+            <div class="fp-body px-5 pb-4" id="s7">
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="htag text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 border border-gray-200 cursor-pointer select-none transition-all" onclick="toggleHash(this)">#tocfl</span>
+                    <span class="htag text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 border border-gray-200 cursor-pointer select-none transition-all" onclick="toggleHash(this)">#học bổng 2025</span>
+                    <span class="htag text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 border border-gray-200 cursor-pointer select-none transition-all" onclick="toggleHash(this)">#miễn học phí</span>
+                    <span class="htag text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 border border-gray-200 cursor-pointer select-none transition-all" onclick="toggleHash(this)">#moe</span>
+                    <span class="htag text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 border border-gray-200 cursor-pointer select-none transition-all" onclick="toggleHash(this)">#icdf</span>
+                    <span class="htag text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 border border-gray-200 cursor-pointer select-none transition-all" onclick="toggleHash(this)">#ký túc xá</span>
+                    <span class="htag text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 border border-gray-200 cursor-pointer select-none transition-all" onclick="toggleHash(this)">#không cần ielts</span>
+                    <span class="htag text-[11px] px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 border border-gray-200 cursor-pointer select-none transition-all" onclick="toggleHash(this)">#sinh hoạt phí</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tiện ích nhanh -->
+        <div>
+            <button class="w-full flex items-center justify-between px-5 py-3.5 hover:bg-gray-50 transition-colors" onclick="toggleSection('s8')">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Tiện ích nhanh</span>
+                <span class="fp-arrow text-[11px] text-gray-400" id="arr-s8">▾</span>
+            </button>
+            <div class="fp-body px-5 pb-5" id="s8">
+                <div class="flex flex-col gap-2">
+                    <div class="qtog flex items-center justify-between p-2.5 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 bg-white transition-colors" id="tVisa" onclick="quickToggle('tVisa')">
+                        <span class="text-sm text-gray-700">Có hỗ trợ visa</span><div class="qtog-sw"></div>
+                    </div>
+                    <div class="qtog flex items-center justify-between p-2.5 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 bg-white transition-colors" id="tKtx" onclick="quickToggle('tKtx')">
+                        <span class="text-sm text-gray-700">Có ký túc xá</span><div class="qtog-sw"></div>
+                    </div>
+                    <div class="qtog flex items-center justify-between p-2.5 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 bg-white transition-colors" id="tAllow" onclick="quickToggle('tAllow')">
+                        <span class="text-sm text-gray-700">Có sinh hoạt phí</span><div class="qtog-sw"></div>
+                    </div>
+                    <div class="qtog flex items-center justify-between p-2.5 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50 bg-white transition-colors" id="tWork" onclick="quickToggle('tWork')">
+                        <span class="text-sm text-gray-700">Cho phép làm thêm</span><div class="qtog-sw"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /body -->
+    <!-- Footer -->
+    <div class="flex gap-3 px-5 py-4 border-t border-gray-100 bg-white flex-shrink-0">
+        <button onclick="resetFilters()"
+                class="flex-1 py-3 border-2 border-gray-200 rounded-xl text-sm font-semibold text-gray-500 hover:border-gray-300 hover:text-gray-700 bg-white transition-all">
+            Đặt lại
+        </button>
+        <button onclick="applyFilters()"
+                class="flex-[2] py-3 rounded-xl text-sm font-bold text-white hover:opacity-90 transition-all"
+                style="background:var(--brand-orange)">
+            Xem kết quả
+            <span class="ml-1 text-[11px] px-2 py-0.5 rounded-full" style="background:rgba(255,255,255,0.25)" id="applyCount">70</span>
+        </button>
+    </div>
+
+</div><!-- /filterModal -->
+<!-- ═══════════════════════════════
+     SECTION
+═══════════════════════════════ -->
+<section id="scholarship-finder" class="py-10 md:py-14 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 max-w-7xl">
+
+        <!-- Header -->
+        <h2 class="section-title text-3xl font-bold text-center mb-10" style="color:var(--brand-brown)">
+            Tìm Kiếm Học Bổng Phù Hợp
+        </h2>
+
+        <!-- Toolbar -->
+        <div class="flex items-center gap-3 flex-wrap mb-4">
+            <button id="filterToggleBtn" onclick="openFilter()"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 border-2 border-gray-200 rounded-full bg-white text-sm font-semibold transition-all"
+                    style="color:var(--brand-brown)">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M7 12h10M11 20h2" />
+                </svg>
+                Bộ lọc
+                <span id="filterCountBadge" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-full text-white" style="background:var(--brand-orange)">0</span>
+            </button>
+
+            <!-- Active chips -->
+            <div class="chips-scroll flex flex-nowrap gap-1.5 overflow-x-auto flex-1" id="activeChipsRow"></div>
+
+            <!-- Sort -->
+            <select class="ml-auto flex-shrink-0 text-sm border border-gray-200 rounded-xl px-3 py-2 bg-white text-gray-700 outline-none cursor-pointer transition-colors">
+                <option>Phù hợp nhất</option>
+                <option>Học phí thấp nhất</option>
+                <option>Deadline gần nhất</option>
+                <option>Đánh giá cao nhất</option>
+                <option>Mới cập nhật</option>
+            </select>
+        </div>
+
+        <!-- Count -->
+        <p class="text-sm text-gray-500 mb-6">
+            Hiển thị <strong class="font-semibold text-gray-800" id="showN">6</strong> /
+            <strong class="font-semibold text-gray-800" id="totalN">70</strong> chương trình
+        </p>
+
+        <!-- Card grid — Tailwind classes như yêu cầu -->
+        <div id="scholarship-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+        <!-- Pagination -->
+        <div id="pagination" class="flex justify-center items-center gap-2 mt-8"></div>
+
+    </div>
+</section>
+@* 
+<script src="~/js/scholarship.js" asp-append-version="true"></script> *@
+
+
+<script src="~/js/commonshow.js" asp-append-version="true"></script>

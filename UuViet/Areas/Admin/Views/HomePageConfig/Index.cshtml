@@ -1,0 +1,125 @@
+﻿
+<link rel="stylesheet" href="~/css/home_config.css" />
+<link rel="stylesheet" href="~/css/home.css" />
+<div class="max-w-[1440px] mx-auto">
+    <header class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="text-xl font-bold text-slate-800">Cấu hình Landing Page Quốc Tế</h1>
+            <p class="text-slate-500 text-xs">Cập nhật nội dung theo mẫu dữ liệu giáo dục.</p>
+        </div>
+        <button class="btn-primary" onclick="saveData()">Lưu thay đổi</button>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Editor -->
+        <div class="lg:col-span-5 space-y-6 overflow-y-auto max-h-[85vh] pr-2">
+
+            <!-- Hero Editor -->
+            <div class="config-card">
+                <h3 class="font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-rocket text-indigo-500"></i> Hero Section</h3>
+                <div class="space-y-3">
+                    <div class="input-group">
+                        <label>Badge text</label>
+                        <input id="hero-badge" type="text" oninput="updateConfig('hero', 'badge', this.value)">
+                    </div>
+                    <div class="input-group">
+                        <label>Tiêu đề (Dùng {H} để Highlight)</label>
+                        <input id="hero-title" type="text" oninput="updateConfig('hero', 'title', this.value)">
+                    </div>
+                    <div class="input-group">
+                        <label>Từ khóa Highlight</label>
+                        <input id="hero-highlight" type="text" oninput="updateConfig('hero', 'highlight', this.value)">
+                    </div>
+                    <div class="input-group">
+                        <label>Mô tả</label>
+                        <textarea id="hero-desc" rows="3" oninput="updateConfig('hero', 'description', this.value)"></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="input-group">
+                            <label>Nút 1</label>
+                            <input id="hero-btn1" type="text" oninput="updateHeroBtn(0, 'text', this.value)">
+                        </div>
+                        <div class="input-group">
+                            <label>Nút 2</label>
+                            <input id="hero-btn2" type="text" oninput="updateHeroBtn(1, 'text', this.value)">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Background Hero</label>
+
+                        <img id="hero-bg-preview"
+                             class="w-full h-32 object-cover rounded-lg border mb-2 hidden" />
+
+                        <input id="hero-background" type="text" class="hidden"
+                               placeholder="Link ảnh"
+                               oninput="updateConfig('hero','background',this.value); updateHeroBgPreview()">
+
+                        <input type="file" accept="image/*"
+                               onchange="  uploadImageBase64(event, (url)=> { config.hero.background = url; document.getElementById('hero-background').value = url;updateHeroBgPreview();
+                            renderPreview();})">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Editor -->
+            <div class="config-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold">Thống kê</h3>
+                    <button class="btn-ghost" onclick="addItem('stats')"><i class="fa-solid fa-plus"></i> Thêm</button>
+                </div>
+                <div id="editor-stats" class="space-y-2"></div>
+            </div>
+
+            <!-- Services Editor -->
+            <div class="config-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold">Dịch vụ</h3>
+                    <button class="btn-ghost" onclick="addItem('services')"><i class="fa-solid fa-plus"></i> Thêm</button>
+                </div>
+                <div id="editor-services" class="space-y-3"></div>
+            </div>
+
+            <!-- Partners Editor -->
+            <div class="config-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold">Đối tác</h3>
+                    <button class="btn-ghost" onclick="addItem('partners')"><i class="fa-solid fa-plus"></i> Thêm</button>
+                </div>
+                <div id="editor-partners" class="space-y-2"></div>
+            </div>
+
+            <!-- Timeline Editor -->
+            <div class="config-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold">Lộ trình</h3>
+                    <button class="btn-ghost" onclick="addItem('timeline')"><i class="fa-solid fa-plus"></i> Thêm</button>
+                </div>
+                <div id="editor-timeline" class="space-y-3"></div>
+            </div>
+
+            <!-- Testimonials Editor -->
+            <div class="config-card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold">Cảm nhận học viên</h3>
+                    <button class="btn-ghost" onclick="addItem('testimonials')"><i class="fa-solid fa-plus"></i> Thêm</button>
+                </div>
+                <div id="editor-testimonials" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <!-- Right: Preview -->
+        <div class="lg:col-span-7">
+            <div class="preview-container">
+                <div class="px-4 py-2 bg-slate-50 border-bottom border-slate-200 flex gap-1.5">
+                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                </div>
+                <div class="preview-body" id="preview-content"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">Cấu hình đã được lưu thành công!</div>
+<script src="~/js/admin/home_page_config.js" asp-append-version="true"></script>

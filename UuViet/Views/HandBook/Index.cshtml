@@ -1,0 +1,82 @@
+﻿<section id="scholarship-finder" class="py-10 md:py-14 bg-gray-100">
+    <div class="container mx-auto px-4 sm:px-6">
+        <!-- Section Header -->
+        <h2 class="section-title text-gray-800" style="font-size: 32px;">Tìm Kiếm Học Bổng Phù Hợp</h2>
+
+        <!-- Flashcard Results Grid with Load More -->
+        <div id="scholarship-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Nội dung flashcard sẽ được render bằng JavaScript -->
+        </div>
+
+        <!-- Load More Button -->
+        <div class="flex justify-center mt-8">
+            <button id="loadMoreButton" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-full">Xem thêm học bổng</button>
+        </div>
+    </div>
+</section>
+
+<script>
+    const allScholarships = [/* Array JSON danh sách học bổng */];
+    let page = 1;
+    const perPage = 6;
+
+    function renderScholarships() {
+        const container = document.getElementById('scholarship-results');
+        const start = (page - 1) * perPage;
+        const end = page * perPage;
+        const current = allScholarships.slice(start, end);
+
+        current.forEach(s => {
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-lg shadow-md overflow-hidden flashcard";
+            card.innerHTML = `
+                    <div class="p-5">
+                        <div class="flex items-center mb-4">
+                            <img src="${s.logo}" alt="Logo ${s.university}" class="h-12 w-12 rounded-full object-cover mr-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-800">${s.title}</h3>
+                                <p class="text-sm text-gray-500">${s.university}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-sm text-gray-700">
+                            <div class="flex items-center"><i class="fas fa-graduation-cap w-5 text-center mr-2 text-blue-500"></i><span>Hệ học: <strong>${s.level}</strong></span></div>
+                            <div class="flex items-center"><i class="fas fa-map-marker-alt w-5 text-center mr-2 text-blue-500"></i><span>Khu vực: <strong>${s.region}</strong></span></div>
+                            <div class="flex items-center"><i class="fas fa-calendar-alt w-5 text-center mr-2 text-blue-500"></i><span>Hạn nộp: <strong>${s.deadline}</strong></span></div>
+                            <div class="flex items-start"><i class="fas fa-gift w-5 text-center mr-2 text-blue-500 mt-1"></i><span>Mức hỗ trợ: <strong>${s.support}</strong></span></div>
+                        </div>
+                    </div>
+                    <a href="${s.link}" class="block bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-center py-3 text-sm transition duration-300">Xem chi tiết</a>
+                `;
+            container.appendChild(card);
+        });
+
+        if (end >= allScholarships.length) {
+            document.getElementById('loadMoreButton').classList.add('hidden');
+        }
+    }
+
+    document.getElementById('loadMoreButton').addEventListener('click', () => {
+        page++;
+        renderScholarships();
+    });
+
+    // Giả lập dữ liệu ban đầu cho demo
+    window.addEventListener('DOMContentLoaded', () => {
+        // TODO: fetch('/api/scholarships') => allScholarships = response.data;
+        allScholarships.push(
+            // Dữ liệu demo
+            { title: 'Học bổng Thạc sĩ CNTT', university: 'NTU', logo: 'https://placehold.co/50x50/3B82F6/FFFFFF?text=NTU', level: 'Thạc sĩ', region: 'Bắc', deadline: '30/03/2026', support: '100% + 15,000 NT$/th', link: '#' },
+            { title: 'Học bổng Ngành Kỹ Thuật', university: 'NCKU', logo: 'https://placehold.co/50x50/10B981/FFFFFF?text=NCKU', level: 'Thạc sĩ', region: 'Cao Hùng', deadline: '30/03/2026', support: '100% + 12,000 NT$/th', link: '#' },
+            { title: 'Học bổng Quản Trị Kinh Doanh', university: 'NCTU', logo: 'https://placehold.co/50x50/F59E0B/FFFFFF?text=NCTU', level: 'Thạc sĩ', region: 'Tân Trúc', deadline: '15/04/2026', support: '100% + 15,000 NT$/th', link: '#' },
+            { title: 'Học bổng Quản Kỹ thuật ô tô', university: 'NCTU', logo: 'https://placehold.co/50x50/F59E0B/FFFFFF?text=NCTU', level: 'Thạc sĩ', region: 'Tân Trúc', deadline: '15/04/2026', support: '100% + 15,000 NT$/th', link: '#' },
+            { title: 'Học bổng Quản Trị Nhân lực', university: 'NCTU', logo: 'https://placehold.co/50x50/F59E0B/FFFFFF?text=NCTU', level: 'Thạc sĩ', region: 'Tân Trúc', deadline: '15/04/2026', support: '100% + 15,000 NT$/th', link: '#' }, { title: 'Học bổng Thạc sĩ CNTT', university: 'NTU', logo: 'https://placehold.co/50x50/3B82F6/FFFFFF?text=NTU', level: 'Thạc sĩ', region: 'Bắc', deadline: '30/03/2026', support: '100% + 15,000 NT$/th', link: '#' },
+            { title: 'Học bổng Ngành Kỹ Thuật', university: 'NCKU', logo: 'https://placehold.co/50x50/10B981/FFFFFF?text=NCKU', level: 'Thạc sĩ', region: 'Cao Hùng', deadline: '30/03/2026', support: '100% + 12,000 NT$/th', link: '#' },
+            { title: 'Học bổng Quản Trị Kinh Doanh', university: 'NCTU', logo: 'https://placehold.co/50x50/F59E0B/FFFFFF?text=NCTU', level: 'Thạc sĩ', region: 'Tân Trúc', deadline: '15/04/2026', support: '100% + 15,000 NT$/th', link: '#' },
+            { title: 'Học bổng Quản Kỹ thuật ô tô', university: 'NCTU', logo: 'https://placehold.co/50x50/F59E0B/FFFFFF?text=NCTU', level: 'Thạc sĩ', region: 'Tân Trúc', deadline: '15/04/2026', support: '100% + 15,000 NT$/th', link: '#' },
+            { title: 'Học bổng Quản Trị Nhân lực', university: 'NCTU', logo: 'https://placehold.co/50x50/F59E0B/FFFFFF?text=NCTU', level: 'Thạc sĩ', region: 'Tân Trúc', deadline: '15/04/2026', support: '100% + 15,000 NT$/th', link: '#' }
+
+        );
+
+        renderScholarships();
+    });
+</script>

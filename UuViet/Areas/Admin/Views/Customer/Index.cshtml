@@ -1,0 +1,136 @@
+﻿@using System.Text.Json;
+
+<div class="w-full min-h-screen p-4 sm:p-6 lg:p-8 bg-gray-50">
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="p-6">
+            <!-- Header: Tiêu đề và ô tìm kiếm -->
+            <div class="flex flex-col gap-6 mb-8 bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100">
+                <!-- Hàng tiêu đề và Nút thêm mới -->
+                <div class="flex flex-row justify-between items-center gap-4">
+                    <div class="min-w-0">
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-800 tracking-tight truncate">Quản lý Bài viết</h2>
+
+                    </div>
+
+                    <div class="flex-shrink-0">
+                        <button data-bs-toggle="modal" data-bs-target="#addModal" id="openModalBtn"
+                                class="group hidden flex items-center justify-start w-10 h-10 md:hover:w-36 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full transition-all duration-300 overflow-hidden shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                            <div class="flex items-center justify-center w-10 h-10 flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                                </svg>
+                            </div>
+                            <span class="hidden md:block opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap font-bold text-sm pr-5">
+                                THÊM MỚI
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh công cụ tìm kiếm -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4 items-end">
+
+                    <!-- Ô tìm kiếm từ khóa -->
+                    <div class="sm:col-span-2 lg:col-span-4 space-y-1.5">
+                        <label for="searchInput" class="text-xs font-semibold text-gray-600 uppercase ml-1">Từ khóa</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-4 w-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                            <input type="text" id="searchInput" placeholder="Tìm kiếm..."
+                                   class="pl-9 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 text-sm">
+                        </div>
+                    </div>
+
+
+                    <!-- Nút Tìm kiếm -->
+                    <div class="sm:col-span-2 lg:col-span-2">
+                        <button type="button" id="btnSearch" class="w-full flex items-center justify-center gap-2 px-4 py-2 bg-gray-800 hover:bg-black text-white font-semibold rounded-lg shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 text-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                            </svg>
+                            <span>Lọc</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng dữ liệu -->
+            <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                <table class="w-full text-sm text-left text-gray-600">
+                    <!-- Header của bảng với màu nền nhẹ nhàng và chuyên nghiệp -->
+                    <thead class="text-xs text-gray-600 uppercase bg-gray-100">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Mã đơn</th>
+                            <th scope="col" class="px-6 py-3">Người mua (sđt/email)</th>
+                            <th scope="col" class="px-6 py-3">Sản phẩm</th>
+                            <th scope="col" class="px-6 py-3">Trạng thái</th>
+                            <th scope="col" class="px-6 py-3">Ngày tạo</th>
+                            <th scope="col" class="px-6 py-3">Chiến dịch</th>
+                            <th scope="col" class="px-6 py-3">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Dữ liệu sẽ được chèn vào đây bằng JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="no-results" class="text-center py-10 text-gray-500 hidden">
+                <p>Không tìm thấy kết quả phù hợp.</p>
+            </div>
+
+            <!-- Phân trang -->
+            <div class="flex flex-col sm:flex-row justify-between items-center pt-4 mt-4">
+                <div class="text-sm text-gray-600 mb-4 sm:mb-0">
+                    Hiển thị
+                    <span id="page-info-start" class="font-semibold"></span> -
+                    <span id="page-info-end" class="font-semibold"></span>
+                    trên tổng
+                    <span id="page-info-total" class="font-semibold"></span> mục
+                </div>
+                <nav id="pagination">
+                    <!-- Các nút phân trang sẽ được chèn vào đây -->
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<partial name="_CreateOrUpdate.cshtml"></partial>
+
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        const newsTable = new DataTable({
+            url: '/admin/customer/GetData',
+            tableBody: document.getElementById("tableBody"),
+            paginationContainer: document.getElementById("pagination"),
+            renderRow: (item) => {
+                return `
+                        <td class="px-6 py-4 border-r border-gray-200">${item.code}</td>
+                        <td class="px-6 py-4 border-r border-gray-200 max-w-[160px] sm:max-w-[220px] md:max-w-[300px] whitespace-normal break-words">${item.userName}</td>
+                        <td class="px-6 py-4 border-r border-gray-200">${item.category}</td>
+                        <td class="px-6 py-4 border-r border-gray-200">${item.statusName}</td>
+                        <td class="px-6 py-4 border-r border-gray-200">${item.created}</td>
+                        <td class="px-6 py-4 border-r border-gray-200">${item.campaign}</td>
+                        <td class="px-6 py-4 border-r border-gray-200 whitespace-nowrap text-right text-sm font-medium">
+                             <div class="button-container">
+                                 <button class="edit-btn btn-edit action-button " data-id="${item.reportId}">
+                                    <i class="fa-solid fa-pencil"></i>
+                                 </button>
+                                 <button class="delete-btn btn-delete action-delete" data-id="${item.reportId}">
+                                    <i class="fas fa-trash-alt"></i>
+                                 </button>
+                             </div>
+
+                       </td>
+                    `;
+            }
+        });
+
+        await newsTable.loadData();
+    });
+</script>
+<script src="~/js/admin/table.js" asp-append-version="true"></script>
+<script src="~/js/admin/customer.js" asp-append-version="true"></script>

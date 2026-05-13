@@ -1,0 +1,104 @@
+﻿@using System.Text.Json;
+<style>
+    /* Reset cơ bản */
+    .list-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 16px;
+        border-bottom: 1px solid #eee;
+        text-decoration: none;
+        color: inherit;
+        transition: background .15s ease;
+    }
+
+        .list-item:hover {
+            background: #f8fafc;
+        }
+
+    .rank {
+        font-weight: 600;
+        margin-right: 8px;
+    }
+
+    .text {
+        font-weight: 500;
+    }
+
+    .category {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* Button */
+    .btn-detail {
+        font-size: 14px;
+        color: #2563eb;
+        font-weight: 500;
+        opacity: 0;
+        transform: translateX(6px);
+        transition: all .2s ease;
+    }
+
+    /* Desktop hover */
+    .list-item:hover .btn-detail {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* 📱 Mobile: luôn hiện */
+    @@media (max-width: 768px) {
+        .btn-detail
+
+    {
+        opacity: 1;
+        transform: none;
+    }
+
+    }
+</style>
+
+<div class="w-full min-h-screen p-4 sm:p-6 lg:p-8 bg-gray-50">
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="p-6">
+            <!-- Header: Tiêu đề và ô tìm kiếm -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800">Top các bài viết được truy cập nhiều nhất</h2>
+                </div>
+            </div>
+
+            <!-- Bảng dữ liệu -->
+            <div id="top-post-list" class="overflow-x-auto border border-gray-200 rounded-lg overflow-x-auto overflow-y-auto max-h-[1000px] list-container">
+            </div>
+            <div id="no-results" class="text-center py-10 text-gray-500 hidden">
+                <p>Không tìm thấy kết quả phù hợp.</p>
+            </div>
+
+            <!-- Phân trang -->
+            <div class="flex flex-col sm:flex-row justify-between items-center pt-4 mt-4 hidden">
+                <nav id="paginationtraffic">
+                    <!-- Các nút phân trang sẽ được chèn vào đây -->
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+        document.addEventListener("DOMContentLoaded", async () => {
+        const newsTable = new DataTableReport({
+            url: '/admin/Report/GetDataTopNewsChar',
+            tableBody: document.getElementById("top-post-list"),
+            paginationContainer: document.getElementById("paginationtraffic")
+        });
+        await newsTable.loadData();
+    });
+</script>
+<script src="~/js/admin/top10_view.js" asp-append-version="true"></script>

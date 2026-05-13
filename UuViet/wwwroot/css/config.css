@@ -1,0 +1,137 @@
+﻿/* Mặc định cho màn hình lớn */
+body {
+    font-size: 18px;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* Màn hình nhỏ hơn 1024px (Tablet) */
+@media screen and (max-width: 1024px) {
+    .container {
+        width: 90%;
+    }
+
+    .question-btn {
+        font-size: 16px;
+        padding: 8px;
+    }
+    .sidebar {
+        width: 200px;
+        padding: 15px;
+    }
+
+    .question {
+        font-size: 18px;
+    }
+
+    .answer {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+}
+
+/* Màn hình nhỏ hơn 768px (Mobile) */
+@media screen and (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .question-btn {
+        font-size: 14px;
+        padding: 6px;
+    }
+
+    #answers div {
+        display: block;
+        padding: 10px;
+        margin: 5px 0;
+        text-align: center;
+    }
+   
+
+    .question {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .answers {
+        text-align: center;
+    }
+
+    .answer {
+        font-size: 14px;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        width: 250px;
+        height: 100vh;
+        background: white;
+        transition: left 0.3s ease-in-out;
+        z-index: 1000;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    }
+
+        .sidebar.active {
+            left: 0;
+        }
+}
+
+/* Màn hình nhỏ hơn 480px (Smartphone nhỏ) */
+@media screen and (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .question-btn {
+        width: 100%;
+        font-size: 12px;
+        padding: 5px;
+    }
+    .sidebar {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .question {
+        font-size: 14px;
+    }
+
+    .answer {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .question-btn {
+        width: 25px;
+        height: 25px;
+        font-size: 10px;
+    }
+}

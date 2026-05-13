@@ -1,0 +1,54 @@
+﻿p {
+    font-size: 19px;
+    color: #2a2727;
+    line-height: 1.6;
+    max-width: 80%;
+    margin: 10px auto;
+    text-align: justify;
+}
+.progress-container {
+    width: 100%;
+    height: 10px;
+    background-color: #ccc;
+    margin-top: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: green;
+    width: 0%;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+    button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+video {
+    width: 100%;
+    max-width: 900px; /* Giữ nguyên kích thước tối đa nếu cần */
+    height: auto; /* Giữ tỷ lệ video */
+    display: block;
+    margin: 0 auto; /* Canh giữa video */
+}
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 900px;
+    margin: 10px auto 0; /* Canh giữa theo video */
+    gap: 10px; /* Tạo khoảng cách đều giữa các nút */
+}
+
+    .buttons button {
+        flex-grow: 1; /* Các nút mở rộng để chiếm đều không gian */
+        text-align: center;
+    }

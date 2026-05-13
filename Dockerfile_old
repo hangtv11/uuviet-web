@@ -1,0 +1,33 @@
+﻿#See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
+
+FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
+WORKDIR /app
+EXPOSE 80
+EXPOSE 443
+
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src
+RUN apt-get update && apt-get install -y wget && \
+    wget -O duringtest.tar.gz https://gitlab.com/hangtran10.10.98/duringtest/-/archive/main/duringtest-main.tar.gz && \
+    mkdir DuringTest && tar -xzvf duringtest.tar.gz --strip-components=1 -C DuringTest
+COPY DuringTest/DuringTest.csproj ./DuringTest/
+
+# Đặt lại thư mục làm việc vào thư mục chứa file .csproj
+
+WORKDIR /src/DuringTest/DuringTest/DuringTest.Common
+
+RUN dotnet restore 
+
+WORKDIR /src/DuringTest/DuringTest/DuringTest.Common
+RUN dotnet build -c $BUILD_CONFIGURATION -o /app/build
+
+FROM build AS publish
+ARG BUILD_CONFIGURATION=Release
+WORKDIR /src/DuringTest/DuringTest/DuringTest.Common
+RUN dotnet publish -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "DuringTest.dll"]

@@ -1,0 +1,8 @@
+services:
+   dotnet:
+     container_name: dotnet
+     build:
+       dockerfile: Dockerfile
+     ports:
+       - '5140:5140'
+       - '7202:7202'

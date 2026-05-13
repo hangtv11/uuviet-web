@@ -1,0 +1,77 @@
+﻿<section id="scholarship-finder" class="py-10 md:py-14 bg-gray-100">
+    <div class="container mx-auto px-4 sm:px-6">
+        <!-- Add loading indicator -->
+        <div id="loading-indicator" class="hidden">
+            <div class="flex justify-center items-center">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            </div>
+        </div>
+
+        <!-- Section Header -->
+        <h2 class="section-title text-gray-800" style="font-size: 32px;">Tìm Kiếm Đại Học Phù Hợp</h2>
+
+        <!-- Filter Wrapper -->
+        <form id="search-form" class="bg-white p-6 rounded-lg shadow-md mb-8 mt-8" onsubmit="event.preventDefault();">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                <!-- Filter: Khu vực -->
+                <div>
+                    <label for="region" class="block text-sm font-medium text-gray-700 mb-1">Khu vực</label>
+                    <select id="region" name="region" class="w-full h-12 px-4 border border-gray-300 rounded-xl
+                       text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                            aria-label="Chọn khu vực">
+                        <option style="line-height: 3px;" value="">Tất cả Khu vực</option>
+                        <option style="line-height: 3px;" value="Bắc Đài Loan">Miền Bắc</option>
+                        <option style="line-height: 3px;" value="Trung Đài Loan">Miền Trung</option>
+                        <option style="line-height: 3px;" value="Nam Đài Loan">Miền Nam</option>
+                        <option style="line-height: 3px;" value="Other">Miền Đông và khu vực khác</option>
+                    </select>
+                </div>
+                <!-- Filter: City -->
+                <div>
+                    <label for="city" class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                    <select id="city" name="city" class="w-full h-12 px-4 border border-gray-300 rounded-xl
+                       text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                            aria-label="Chọn thành phố">
+
+                    </select>
+                </div>
+                <!-- Filter: Trường Đại học -->
+                <div>
+                    <label for="university" class="block text-sm font-medium text-gray-700 mb-1">Trường Đại học</label>
+                    <select id="university" name="university" class="w-full h-12 px-4 border border-gray-300 rounded-xl
+                       text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                            aria-label="Chọn trường đại học">
+
+                    </select>
+                </div>
+                <!-- Search Button -->
+                <div class="w-full">
+                    <button id="searchButton" type="submit" class="btn-primary w-full h-12 text-white font-semibold rounded-xl text-sm
+                       flex items-center justify-center gap-2 transition shadow-md hover:shadow-lg"
+                            aria-label="Tìm kiếm">
+                        <i class="fas fa-search mr-2" aria-hidden="true"></i>
+                        Tìm Kiếm
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Flashcard Results Grid -->
+        <div id="no-results" class="hidden text-center py-8 text-gray-600">
+            Không tìm thấy kết quả phù hợp
+        </div>
+
+        <div id="school-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Nội dung flashcard sẽ được render bằng JavaScript -->
+        </div>
+
+        <!-- Pagination Navigation -->
+        <div id="pagination" class="flex justify-center items-center gap-2 mt-8" role="navigation" aria-label="Phân trang">
+            <!-- Pagination buttons will be rendered here -->
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/school-index.js" asp-append-version="true"></script>
+}

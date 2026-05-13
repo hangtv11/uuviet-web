@@ -1,0 +1,668 @@
+﻿@using System.Security.Claims
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Admin được cải tiến</title>
+
+    <!-- Tailwind CSS via CDN -->
+    @*   <link rel="stylesheet" href="~/css/site.css" /> *@
+
+    <link rel="stylesheet" href="~/css/font-css.css">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tinymce@6/tinymce.min.js"></script>
+
+    @* Tom Select *@
+    <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* CSS tùy chỉnh cho font và hiệu ứng chuyển động của menu */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Tailwind's gray-50 */
+        }
+
+        /* Tùy chỉnh thanh cuộn cho đẹp hơn */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; /* Tailwind's slate-300 */
+            border-radius: 10px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8; /* Tailwind's slate-400 */
+            }
+
+        /* Style cho menu dropdown */
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Nút hành động (Sửa) */
+        .action-button {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background-color: #fef4d4;
+            color: #b78103;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+            .action-button:hover {
+                background-color: #fceec7;
+            }
+
+        /* Nút hành động (Xóa) */
+        .action-delete {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background-color: #ffe5e5; /* đỏ nhạt */
+            color: #d32f2f; /* đỏ đậm */
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+            .action-delete:hover {
+                background-color: #ffcaca; /* đỏ nhạt hơn khi hover */
+                transform: scale(1.1); /* hiệu ứng phóng to nhẹ khi hover */
+            }
+
+        /* Container cho bảng để xử lý cuộn */
+        .table-container {
+            width: 100%;
+            overflow-x: auto; /* Thêm thanh cuộn ngang khi cần */
+        }
+
+            .table-container table {
+                width: 100%;
+                min-width: 1000px; /* Đặt chiều rộng tối thiểu cho bảng */
+                border-collapse: collapse;
+            }
+
+        /* Ẩn nội dung tab mặc định */
+        .tab-content {
+            display: none;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        .user-dropdown {
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .user-menu-active .user-dropdown {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .nav-icon-btn {
+            @@apply p-2 rounded-full text-slate-600 hover:bg-slate-100 transition-colors relative;
+        }
+
+        /* Modal Styles */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+            .modal-backdrop.active {
+                display: flex;
+                opacity: 1;
+            }
+
+        .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-backdrop.active .modal-content {
+            transform: scale(1);
+        }
+
+    </style>
+</head>
+@{
+                //var roleString = User.FindFirst(ClaimTypes.Role)?.Value ?? "";
+                var userData = User.FindFirst(ClaimTypes.UserData)?.Value ?? "";
+                var roles = User.Claims.Where(x => x.Type == ClaimTypes.Role).Select(x => x.Value).ToList();
+}
+<body class="text-slate-800">
+
+    <div class="flex h-screen bg-gray-50">
+        <!-- Sidebar -->
+        <!-- Logic responsive: Mặc định ẩn (-translate-x-full), hiện ra từ màn hình lg (lg:translate-x-0) -->
+        <aside id="sidebar" class="w-64 flex-shrink-0 bg-white border-r border-slate-200 flex flex-col fixed inset-y-0 left-0 z-30
+                                   transition-transform duration-300 ease-in-out
+                                   lg:relative lg:translate-x-0 -translate-x-full">
+            <!-- Sidebar Header -->
+            <div class="h-16 flex items-center px-4 border-b border-slate-200 flex-shrink-0">
+                <a href="#" class="flex items-center gap-2 text-lg font-semibold text-slate-800">
+                    <i data-lucide="shield-check" class="text-blue-600"></i>
+                    <span>Admin Panel</span>
+                </a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 overflow-y-auto p-4">
+                <ul class="space-y-1" id="menu-list">
+                    @if (userData == "admin")
+                    {
+
+                        <!-- Mục menu đơn -->
+                        <li>
+                            <a href="/admin/home" data-tab="dashboard" class="menu-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                                <span>Trang tổng quan</span>
+                            </a>
+                        </li>
+
+                        <!-- Mục menu có dropdown (Cấu hình thông tin) -->
+                        <li>
+                            <button type="button" class="dropdown-toggle w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                <span class="flex items-center gap-3">
+                                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                                    <span>Thông tin</span>
+                                </span>
+                                <i data-lucide="chevron-down" class="chevron w-4 h-4 transition-transform duration-300"></i>
+                            </button>
+                            <ul class="submenu pl-5 mt-1 space-y-1">
+                                <li>
+                                    <a href="/admin/school" data-tab="universities" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        <i data-lucide="building-2" class="w-4 h-4"></i>
+                                        Trường Đại học
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/major" data-tab="majors" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                        Ngành nghề
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/scholarship" data-tab="scholarship" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                        Học bổng
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/services" data-tab="services" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                        Dịch vụ
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Mục menu có dropdown (Thống kê) -->
+                        <li>
+                            <button type="button" class="dropdown-toggle w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                <span class="flex items-center gap-3">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                                    <span>Thống kê</span>
+                                </span>
+                                <i data-lucide="chevron-down" class="chevron w-4 h-4 transition-transform duration-300"></i>
+                            </button>
+                            <ul class="submenu pl-5 mt-1 space-y-1">
+                                <li>
+                                    <a href="#" data-tab="traffic" class="menu-btn block px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        Traffic
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/report/topview" data-tab="topPosts" class="menu-btn block px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        Top bài viết
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/report/campaign" data-tab="reportCampaign" class="menu-btn block px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        Chiến dịch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/report/scholarship" data-tab="scholarship_report" class="menu-btn block px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        Sản phẩm
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/report/customer" data-tab="customer_report" class="menu-btn block px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        Trạng thái khách hàng
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+
+                        <!-- Mục menu có dropdown (Quản lý) -->
+                        <li>
+                            <button type="button" class="dropdown-toggle w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                <span class="flex items-center gap-3">
+                                    <i data-lucide="settings" class="w-5 h-5"></i>
+                                    <span>Quản lý</span>
+                                </span>
+                                <i data-lucide="chevron-down" class="chevron w-4 h-4 transition-transform duration-300"></i>
+                            </button>
+                            <ul class="submenu pl-5 mt-1 space-y-1">
+                                <li>
+                                    <a href="/admin/news" data-tab="news" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        <i data-lucide="newspaper" class="w-4 h-4"></i>
+                                        Tin tức
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/campaign" data-tab="campaign" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        <i data-lucide="newspaper" class="w-4 h-4"></i>
+                                        Chiến dịch
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/category" data-tab="category" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                        <i data-lucide="newspaper" class="w-4 h-4"></i>
+                                        Danh mục
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <!-- Mục menu đơn -->
+                        <li>
+                            <a href="/admin/customer" data-tab="customers" class="menu-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                                <span>Khách hàng</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="/admin/userconfig" data-tab="users" class="menu-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                <i data-lucide="user-cog" class="w-5 h-5"></i>
+                                <span>Người dùng</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/admin/userconfig/role" data-tab="roles" class="menu-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                <i data-lucide="user-cog" class="w-5 h-5"></i>
+                                <span>Nhóm người dùng</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/admin/homepageconfig" class="menu-btn flex items-center gap-3 px-3 py-2.5">
+                                <i data-lucide="layout-template"></i>
+                                <span>Landing Page</span>
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <!-- Mục menu đơn -->
+                        @if (roles.Contains(("dashboard")) && userData != "admin")
+                        {
+                            <li>
+                                <a href="/admin/home" data-tab="dashboard" class="menu-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                                    <span>Trang tổng quan</span>
+                                </a>
+                            </li>
+                        }
+
+                        @if (roles.Contains("universities") || roles.Contains("majors") || roles.Contains("services"))
+                        {
+                            <!-- Mục menu có dropdown (Cấu hình thông tin) -->
+                            <li>
+                                <button type="button" class="dropdown-toggle w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                    <span class="flex items-center gap-3">
+                                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                                        <span>Thông tin</span>
+                                    </span>
+                                    <i data-lucide="chevron-down" class="chevron w-4 h-4 transition-transform duration-300"></i>
+                                </button>
+                                <ul class="submenu pl-5 mt-1 space-y-1">
+                                    @if (roles.Contains(("universities")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/school" data-tab="universities" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                <i data-lucide="building-2" class="w-4 h-4"></i>
+                                                Trường Đại học
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (roles.Contains(("majors")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/major" data-tab="majors" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                                Ngành nghề
+                                            </a>
+                                        </li>
+                                    }
+                                    }
+                                    @if (roles.Contains(("scholarship")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/scholarship" data-tab="scholarship" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                                Học bổng
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (roles.Contains(("services")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/services" data-tab="services" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                                Dịch vụ
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+    }
+
+                        @if (roles.Contains("traffic") || roles.Contains("topPosts") || roles.Contains("reportCampaign") ||
+                                            roles.Contains("scholarship_report") || roles.Contains("customer_report") || roles.Contains("customer_report"))
+                        {
+                            <!-- Mục menu có dropdown (Thống kê) -->
+                            <li>
+                                <button type="button" class="dropdown-toggle w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                    <span class="flex items-center gap-3">
+                                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                                        <span>Thống kê</span>
+                                    </span>
+                                    <i data-lucide="chevron-down" class="chevron w-4 h-4 transition-transform duration-300"></i>
+                                </button>
+                                <ul class="submenu pl-5 mt-1 space-y-1">
+                                    @if (roles.Contains(("traffic")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="#" data-tab="traffic" class="menu-btn block px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                Traffic
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (roles.Contains(("topPosts")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/report/topview" data-tab="topPosts" class="menu-btn block px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                Top bài viết
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (roles.Contains(("reportCampaign")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/report/campaign" data-tab="reportCampaign" class="menu-btn block px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                Chiến dịch
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (roles.Contains(("scholarship_report")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/report/scholarship" data-tab="scholarship_report" class="menu-btn block px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                Sản phẩm
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (roles.Contains(("customer_report")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/report/customer" data-tab="customer_report" class="menu-btn block px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                Trạng thái khách hàng
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+    }
+
+                        @if (roles.Contains("news") || roles.Contains("campaign") || roles.Contains("category"))
+                        {
+                            <!-- Mục menu có dropdown (Quản lý) -->
+                            <li>
+                                <button type="button" class="dropdown-toggle w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                    <span class="flex items-center gap-3">
+                                        <i data-lucide="settings" class="w-5 h-5"></i>
+                                        <span>Quản lý</span>
+                                    </span>
+                                    <i data-lucide="chevron-down" class="chevron w-4 h-4 transition-transform duration-300"></i>
+                                </button>
+                                <ul class="submenu pl-5 mt-1 space-y-1">
+                                    @if (roles.Contains(("news")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/news" data-tab="news" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                <i data-lucide="newspaper" class="w-4 h-4"></i>
+                                                Tin tức
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (roles.Contains(("campaign")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/campaign" data-tab="campaign" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                <i data-lucide="newspaper" class="w-4 h-4"></i>
+                                                Chiến dịch
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (roles.Contains(("category")) && userData != "admin")
+                                    {
+                                        <li>
+                                            <a href="/admin/category" data-tab="category" class="menu-btn flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                                                <i data-lucide="newspaper" class="w-4 h-4"></i>
+                                                Danh mục
+                                            </a>
+                                        </li>
+                                    }
+
+                                </ul>
+                            </li>
+    }
+                        @if (roles.Contains(("customers")) && userData != "admin")
+                        {
+                            <!-- Mục menu đơn -->
+                            <li>
+                                <a href="/admin/customer" data-tab="customers" class="menu-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
+                                    <span>Khách hàng</span>
+                                </a>
+                            </li>
+                        }
+                        @if (roles.Contains(("users")) && userData != "admin")
+                        {
+                            <li>
+                                <a href="/admin/userconfig" data-tab="users" class="menu-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                    <i data-lucide="user-cog" class="w-5 h-5"></i>
+                                    <span>Người dùng</span>
+                                </a>
+                            </li>
+                        }
+                        @if (roles.Contains(("roles")) && userData != "admin")
+                        {
+                            <li>
+                                <a href="/admin/userconfig/role" data-tab="roles" class="menu-btn flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 font-medium">
+                                    <i data-lucide="user-cog" class="w-5 h-5"></i>
+                                    <span>Nhóm người dùng</span>
+                                </a>
+                            </li>
+                        }
+                    }
+
+                </ul>
+            </nav>
+        </aside>
+        <!-- Lớp phủ mờ cho sidebar trên mobile -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-20 hidden lg:hidden"></div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col">
+            <!-- Header -->
+            <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 flex-shrink-0">
+                <button id="toggle-sidebar-btn" class="p-2 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-700 lg:hidden">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+                <h1 id="page-title" class="text-lg font-semibold">
+                    Trang tổng quan
+                </h1>
+                <!-- Right Section: Actions & User -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- User Profile Dropdown -->
+                    <div class="relative" id="user-menu-container">
+                        <button id="user-menu-btn" class="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-slate-100 transition-all border border-transparent hover:border-slate-200">
+                            <div class="relative">
+                                <img src="https://ui-avatars.com/api/?name=@Uri.EscapeDataString(User.Identity.Name)"
+                                     alt="Avatar"
+                                     class="w-8 h-8 rounded-full object-cover border border-slate-200">
+                                <div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-white rounded-full"></div>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div class="user-dropdown absolute right-0 mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-xl py-4 z-50">
+                            <div class="px-6 py-2 mb-2">
+                                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tài khoản</p>
+                                <div class="flex items-center gap-3 mt-3">
+                                    <img src="https://ui-avatars.com/api/?name=@Uri.EscapeDataString(User.Identity.Name)" class="w-12 h-12 rounded-full">
+                                    <div class="overflow-hidden">
+                                        <p class="text-sm font-semibold text-slate-900 truncate">@User.Identity.Name</p>
+                                        <p class="text-xs text-slate-500 truncate">user@example.com</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-slate-100 my-2"></div>
+
+                            <div class="px-2">
+                             
+                                <button id="open-profile-btn" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 rounded-xl transition-colors text-left">
+                                    <i data-lucide="user" class="w-4 h-4"></i>
+                                    Hồ sơ cá nhân
+                                </button>
+                            
+                            </div>
+
+                            <div class="border-t border-slate-100 my-2"></div>
+
+                            <div class="px-2">
+                                <form id="logout-form"
+                                      action="/admin/login/Logout"
+                                      method="post">
+                                    @Html.AntiForgeryToken()
+                                </form>
+                                <button id="logout-btn" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 rounded-xl transition-colors">
+                                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                                    Đăng xuất
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Profile Edit Modal -->
+            <div id="profile-modal" class="modal-backdrop px-4">
+                <div class="modal-content bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                        <h2 class="text-xl font-semibold text-slate-800">Chỉnh sửa hồ sơ</h2>
+                        <button id="close-modal-btn" class="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-400">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <form id="profile-form" class="p-6 space-y-4">
+                        <div class="flex flex-col items-center pb-4">
+                            <div class="relative group cursor-pointer">
+                                <img src="https://ui-avatars.com/api/?name=User+Name&background=0D8ABC&color=fff"
+                                     class="w-24 h-24 rounded-full border-4 border-slate-50">
+                                <div class="absolute inset-0 bg-black/40 rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                                    <i data-lucide="camera" class="text-white w-6 h-6"></i>
+                                </div>
+                            </div>
+                            <p class="mt-2 text-sm text-blue-600 font-medium">Thay đổi ảnh đại diện</p>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-sm font-medium text-slate-700 ml-1">Họ và tên</label>
+                            <input type="text" value="@User.Identity.Name" id="name" name="name"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-sm"
+                                   placeholder="Nhập tên của bạn">
+                        </div>
+
+                        <div class="space-y-1">
+                            <label class="text-sm font-medium text-slate-700 ml-1">Email</label>
+                            <input type="email" value="@User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value" id="email" name="email"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-sm"
+                                   placeholder="example@gmail.com">
+                        </div>
+
+                        <div class="pt-4 flex gap-3">
+                            <button type="button" id="cancel-modal-btn"
+                                    class="flex-1 px-4 py-2.5 border border-slate-200 text-slate-700 font-medium rounded-xl hover:bg-slate-50 transition-colors text-sm">
+                                Hủy
+                            </button>
+                            <button type="submit"
+                                    class="flex-1 px-4 py-2.5 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition-colors text-sm">
+                                Lưu thay đổi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <main class="flex-1 p-4 sm:p-6 overflow-y-auto">
+                <!-- Nội dung chính của bạn sẽ được render ở đây -->
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    @await Html.PartialAsync("~/Areas/Admin/Views/_Message.cshtml")
+    <script src="~/js/admin/show_message.js" asp-append-version="true"></script>
+    <script src="~/js/admin/admin-layout.js" asp-append-version="true"></script>
+    <script src="~/js/admin/profile.js" asp-append-version="true"></script>
+</body>
+</html>

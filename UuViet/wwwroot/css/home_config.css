@@ -1,0 +1,199 @@
+﻿/* ================= ROOT ================= */
+:root {
+    --brand-orange: #f9a31a;
+    --brand-orange-rgb: 249, 163, 26;
+    --brand-brown: #2d1e14;
+    --brand-soft-orange: #fff7ed;
+    --primary: var(--brand-orange);
+    --primary-hover: #e69500;
+    --text-main: var(--brand-brown);
+    --text-muted: rgba(45, 30, 20, 0.6);
+    --border-color: rgba(var(--brand-orange-rgb), 0.2);
+    --border-hover: var(--brand-orange);
+    --card-bg: #fff;
+    --bg-soft: var(--brand-soft-orange);
+    --shadow-sm: 0 4px 12px rgba(var(--brand-orange-rgb), 0.08);
+    --shadow-md: 0 10px 25px rgba(var(--brand-orange-rgb), 0.12);
+    --radius: 12px;
+    --danger: #ef4444;
+    --success: #10b981;
+    --scrollbar-thumb: rgba(var(--brand-orange-rgb), 0.5);
+    --scrollbar-thumb-hover: var(--brand-orange);
+}
+
+/* ================= SCROLL ================= */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 10px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--scrollbar-thumb-hover);
+    }
+
+/* ================= FORM ================= */
+.config-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: 0.2s;
+}
+
+    .config-card:hover {
+        border-color: var(--border-hover);
+        box-shadow: var(--shadow-sm);
+    }
+
+.input-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+input, textarea, select {
+    width: 100%;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    background: #fff;
+    color: var(--text-main);
+}
+
+    input:focus, textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(var(--brand-orange-rgb), 0.15);
+        outline: none;
+    }
+
+/* ================= BUTTON ================= */
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+    .btn-primary:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+    }
+
+.btn-ghost {
+    color: var(--primary);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+    .btn-ghost:hover {
+        background: var(--bg-soft);
+    }
+
+.btn-delete {
+    color: var(--danger);
+    padding: 6px;
+    border-radius: 6px;
+}
+
+    .btn-delete:hover {
+        background: #fef2f2;
+    }
+
+/* ================= PREVIEW ================= */
+.preview-container {
+    position: sticky;
+    top: 24px;
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    height: calc(100vh - 48px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.preview-body {
+    padding: 32px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* ================= PREVIEW ELEMENT ================= */
+.preview-badge {
+    background: var(--bg-soft);
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.preview-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+    .preview-btn:hover {
+        transform: translateY(-1px);
+    }
+
+/* ================= CARD ================= */
+.service-card {
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    transition: 0.2s;
+}
+
+    .service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-sm);
+    }
+
+.testimonial-card {
+    background: var(--bg-soft);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+/* ================= TOAST ================= */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 10px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 100;
+}
+
+    .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+    }

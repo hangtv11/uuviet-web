@@ -1,0 +1,696 @@
+﻿<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Du học Đài Loan Chi Phí 0 Đồng | Săn Học Bổng Toàn Phần Cùng Ưu Việt</title>
+    <meta name="description" content="Ưu Việt giúp bạn thực hiện ước mơ du học Đài Loan với chi phí 0 đồng thông qua các chương trình học bổng toàn phần. Nhận tư vấn miễn phí ngay!">
+
+    <!-- Favicon -->
+    @*   <link rel="icon" href="https://placehold.co/32x32/3B82F6/FFFFFF?text=UV" type="image/png"> *@
+
+    <!-- Tailwind CSS -->
+   @*  <link rel="stylesheet" href="~/css/site.css" /> *@
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    @* <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"> *@
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    @* Tom Select *@
+    <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="/css/all-min.css">
+    <link rel="stylesheet" href="~/css/scholarship.css" />
+    <link rel="stylesheet" href="~/css/lienhe.css" />
+    <link rel="stylesheet" href="~/css/home.css" />
+    <link rel="preload"  as="image" href="/image/uuviet_image.webp" imagesrcset="/image/uuviet_image.webp 1x">
+    <style>
+        :root {
+            --brand-orange: #f9a31a;
+            --brand-brown: #3d2b1f;
+            --brand-soft-orange: #fff8eb;
+            --brand-orange-rgb: 249, 163, 26;
+            /* Font scale — chuẩn hóa toàn trang */
+            --fs-h2: 1.875rem; /* 30px  — section title   */
+            --fs-h3: 1.25rem; /* 20px  — card title      */
+            --fs-h4: 1.125rem; /* 18px  — sub-header      */
+            --fs-body: 0.875rem; /* 14px  — paragraph       */
+            --fs-caption: 0.75rem; /* 12px  — label / caption */
+            --fs-micro: 0.6875rem; /* 11px  — badge / tag     */
+        }
+
+        /* =============================================
+             BASE RESET (khớp home)
+          ============================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--brand-brown);
+            font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        
+
+        .mobile-submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+            .mobile-submenu.open {
+                max-height: 500px;
+            }
+
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+
+        /* Thêm CSS cho search bar mới */
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 3rem 0.75rem 1rem;
+            font-size: 0.875rem;
+            color: #4a4a4a;
+            border: 1px solid #e5e7eb;
+            border-radius: 9999px;
+            background-color: #f9fafb;
+            transition: all 0.3s ease;
+        }
+
+            .search-input:focus {
+                outline: none;
+                border-color: #2563eb;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+            }
+
+        .search-button {
+            position: absolute;
+            right: 0.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2.25rem;
+            height: 2.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+            .search-button:hover {
+                background-color: #e5e7eb;
+            }
+
+        .rounded,
+        .rounded-md,
+        .rounded-lg,
+        .rounded-xl {
+            border-radius: 12px !important;
+        }
+
+        .shadow,
+        .shadow-sm,
+        .shadow-md,
+        .shadow-lg {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05) !important;
+        }
+        /* customer css cho select tom */
+        .ts-clean {
+            width: 100%;
+            min-height: 48px;
+            padding: 10px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px; /* ❗ bo mềm hẳn */
+
+            display: flex;
+            align-items: center;
+            background: #fff;
+            font-size: 14px;
+            color: #374151;
+            transition: all 0.25s ease;
+        }
+
+            /* hover */
+            .ts-clean:hover {
+                border-color: #d1d5db;
+            }
+
+            /* focus glow kiểu premium */
+            .ts-clean.focus {
+                border-color: #f59e0b; /* cam brand */
+                box-shadow: 0 6px 20px rgba(245, 158, 11, 0.2);
+            }
+
+            /* text */
+            .ts-clean .item {
+                font-weight: 500;
+                color: #111827;
+            }
+
+            /* placeholder */
+            .ts-clean::before {
+                content: attr(data-placeholder);
+                color: #9ca3af;
+            }
+
+            .ts-clean.has-items::before {
+                display: none;
+            }
+
+            /* arrow siêu mịn */
+            .ts-clean::after {
+                content: "";
+                margin-left: auto;
+                width: 7px;
+                height: 7px;
+                border-right: 2px solid #9ca3af;
+                border-bottom: 2px solid #9ca3af;
+                transform: rotate(45deg);
+                transition: all 0.2s ease;
+            }
+
+            /* rotate khi mở */
+            .ts-clean.dropdown-active::after {
+                transform: rotate(-135deg);
+            }
+
+            /* Css cho timeline lộ trình */
+        /* Timeline Styles */
+        .timeline-container {
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+        }
+       @@media (min-width: 768px) {
+            .timeline-line
+        {
+            left: 50%;
+            margin-left: -1px;
+        }}
+
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background: var(--brand-orange);
+            border: 4px solid white;
+            border-radius: 50%;
+            position: absolute;
+            left: 13px;
+            z-index: 10;
+            box-shadow: 0 0 0 4px var(--brand-soft-orange);
+        }
+        @@media (min-width: 768px) {
+            .timeline-dot
+        {
+            left: 50%;
+            margin-left: -8px;
+        }}
+    </style>
+
+</head>
+<body class="text-gray-800 antialiased">
+
+    <header id="header" class="bg-white/90 backdrop-blur-lg sticky top-0 z-50 shadow-sm transition-all duration-300">
+        <nav class="container mx-auto px-4 sm:px-6 py-2 flex items-center">
+            <a href="/" class="flex items-center space-x-2 shrink-0">
+                <img src="/image/uuviet_image.webp" alt="Logo Du học Ưu Việt" width="128"
+                     height="64"
+                     class="h-16 w-auto"
+                     fetchpriority="high"
+                     decoding="async">
+            </a>
+
+            <div class="hidden lg:flex flex-1 justify-center items-center space-x-2 text-sm font-semibold">
+                <div class="relative group">
+                    <a href="#" class="flex items-center space-x-1.5 px-4 py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 rounded-lg menu-item" id="menu_start">
+                        <span>GIỚI THIỆU</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+                    </a>
+                    <div class="absolute pt-4 left-1/2 -translate-x-1/2 w-48 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 ease-out">
+                        <div class="bg-white rounded-xl shadow-lg ring-1 ring-black ring-opacity-5 py-2">
+                            <a href="/Introduce/Index" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Về Ưu Việt</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Liên hệ</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <a href="#" class="flex items-center space-x-1.5 px-4 py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 rounded-lg menu-item">
+                        <span>DỊCH VỤ</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+                    </a>
+                    <div class="absolute pt-4 left-1/2 -translate-x-1/2 w-64 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 ease-out">
+                        <div class="bg-white rounded-xl shadow-lg ring-1 ring-black ring-opacity-5 py-2">
+                            <a href="/scholarship/details?request=tu-van-du-hoc-dai-loan-mien-phi" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Tư vấn du học miễn phí</a>
+                            <a href="/commonshow?result=luyen-thi-tocfl" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Luyện thi TOCFL</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Dịch vụ hồ sơ, visa</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <a href="/scholarship/index" class="flex items-center space-x-1.5 px-4 py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 rounded-lg menu-item">
+                        <span>HỌC BỔNG</span>
+                        @* <i class="fas fa-chevron-down text-xs transition-transform duration-300 group-hover:rotate-180"></i> *@
+                    </a>
+                    @*     <div class="absolute pt-4 left-1/2 -translate-x-1/2 w-60 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 ease-out">
+                        <div class="bg-white rounded-xl shadow-lg ring-1 ring-black ring-opacity-5 py-2">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Săn học bổng du học</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Hệ ngôn ngữ ngắn hạn</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Hệ chuyên ban quốc tế</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Hệ vừa học vừa làm</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Hệ đại học tự túc</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Hệ dự bị Đại học (1+4)</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200">Hệ sau đại học</a>
+                        </div>
+                    </div> *@
+                </div>
+                <a href="/School/Index" class="px-4 py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 rounded-lg menu-item">TRƯỜNG HỌC</a>
+                <a href="#contact" class="px-4 py-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 rounded-lg menu-item">CẨM NANG</a>
+
+                <div class="invisible lg:visible search-container w-full max-w-xs">
+                    <input type="text" placeholder="Tìm học bổng, thông tin trường học, ngành học ở Đài Loan..." class="search-input">
+                    <button class="search-button">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 shrink-0">
+
+                <a href="https://zalo.me/0988901699" id="open-modal-btn" class="hidden lg:block bg-[#f9a31a] text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
+                    Tư vấn ngay
+                </a>
+                <button id="mobile-menu-btn" class="btn-primary lg:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-200">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <div class="search-container mb-4">
+                    <input type="text" placeholder="Tìm kiếm trường học, học bổng, kinh nghiệm..." class="search-input">
+                    <button class="search-button">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                </div>
+                <a class="mobile-menu-toggle w-full flex justify-between items-center text-gray-600 hover:text-blue-600 transition-colors duration-300 py-3">
+                    <span class="font-semibold">GIỚI THIỆU</span>
+                    @*  <i class="fas fa-chevron-down text-xs transition-transform duration-300"></i> *@
+                </a>
+                <a class="mobile-menu-toggle w-full flex justify-between items-center text-gray-600 hover:text-blue-600 transition-colors duration-300 py-3">
+                    <span class="font-semibold">DỊCH VỤ</span>
+                    @* <i class="fas fa-chevron-down text-xs transition-transform duration-300"></i> *@
+                </a>
+                <a onclick="window.location.href='/scholarship/index'" class="mobile-menu-toggle w-full flex justify-between items-center text-gray-600 hover:text-blue-600 transition-colors duration-300 py-3">
+                    <span class="font-semibold">HỌC BỔNG</span>
+                    @*  <i class="fas fa-chevron-down text-xs transition-transform duration-300"></i> *@
+                </a>
+                @* <div>
+                    <button class="mobile-menu-toggle w-full flex justify-between items-center text-gray-600 hover:text-blue-600 transition-colors duration-300 py-3">
+                        <span class="font-semibold">GIỚI THIỆU</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="mobile-submenu pl-4 mt-1">
+                        <a href="/Introduce/Index" class="block py-2 text-sm text-gray-500 hover:text-blue-600">Về Ưu Việt</a>
+                        <a href="#" class="block py-2 text-sm text-gray-500 hover:text-blue-600">Liên hệ</a>
+                    </div>
+                </div>
+                <div>
+                    <button class="mobile-menu-toggle w-full flex justify-between items-center text-gray-600 hover:text-blue-600 transition-colors duration-300 py-3">
+                        <span class="font-semibold">DỊCH VỤ</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="mobile-submenu pl-4 mt-1">
+                        <a href="/scholarship/details?request=tu-van-du-hoc-dai-loan-mien-phi" class="block py-2 text-sm text-gray-500 hover:text-blue-600">Tư vấn du học miễn phí</a>
+                        <a href="/commonshow?result=luyen-thi-tocfl" class="block py-2 text-sm text-gray-500 hover:text-blue-600">Luyện thi TOCFL</a>
+                        <a href="#" class="block py-2 text-sm text-gray-500 hover:text-blue-600">Dịch vụ hồ sơ, visa</a>
+                    </div>
+                </div>
+                <div>
+                    <button onclick="window.location.href='/scholarship/index'" class="mobile-menu-toggle w-full flex justify-between items-center text-gray-600 hover:text-blue-600 transition-colors duration-300 py-3">
+                        <span class="font-semibold">HỌC BỔNG</span>
+                        <i class="fas fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div class="mobile-submenu pl-4 mt-1">
+                        <a href="#" class="block py-2 text-sm text-gray-500 hover:text-blue-600">Săn học bổng du học</a>
+                        <a href="#" class="block py-2 text-sm text-gray-500 hover:text-blue-600">Hệ ngôn ngữ ngắn hạn</a>
+                        <a href="#" class="block py-2 text-sm text-gray-500 hover:text-blue-600">Hệ chuyên ban quốc tế</a>
+                        <a href="#" class="block py-2 text-sm text-gray-500 hover:text-blue-600">Hệ vừa học vừa làm</a>
+                        <a href="#" class="block py-2 text-sm text-gray-500 hover:text-blue-600">Hệ đại học tự túc</a>
+                        <a href="#" class="block py-2 text-sm text-gray-500 hover:text-blue-600 transition-colors duration-200">Hệ dự bị Đại học (1+4)</a>
+                        <a href="#" class="block py-2 text-sm text-gray-500 hover:text-blue-600 transition-colors duration-200">Hệ sau đại học</a>
+                    </div>
+                </div> *@
+                <a href="/School/Index" class="block text-gray-600 hover:text-blue-600 transition-colors duration-300 py-3 font-semibold">TRƯỜNG HỌC</a>
+                <a href="#contact" class="block text-gray-600 hover:text-blue-600 transition-colors duration-300 py-3 font-semibold">CẨM NANG</a>
+                <button onclick="openModal()" id="open-modal-btn-mobile" class="w-full mt-4 bg-blue-600 text-white px-5 py-3 rounded-full text-sm font-semibold hover:bg-blue-700 transition-all duration-300">
+                    Tư vấn ngay
+                </button>
+            </div>
+        </div>
+    </header>
+
+    @await Component.InvokeAsync("Breadcrumb")
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-300">
+        <!-- Phần nội dung chính của footer -->
+        <div class="container mx-auto px-6 py-10">
+            <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
+
+                <!-- Cột 1: Logo và Giới thiệu -->
+                <div>
+                    <!-- Thay thế bằng logo của bạn -->
+                    <a href="#">
+                        <img src="~/image/logfooter.png" alt="Logo Du học Ưu Việt" class="h-16" onerror="this.onerror=null;this.src='https://placehold.co/160x40?text=Logo';">
+                    </a>
+                    <p class="text-sm leading-relaxed mb-4" style="color: white !important;">
+                        Chứng nhận đăng ký kinh doanh dịch vụ tư vấn du học số: 497/QĐ-SGDDT.
+                    </p>
+                    <p class="text-sm leading-relaxed mb-6" style="color: white !important;">
+                        Chứng nhận trung tâm ngoại ngữ số: 3215/GCN-SGDDT.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/duhocuuviet" class="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition-colors" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center text-white hover:bg-pink-500 transition-colors" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center text-white hover:bg-red-600 transition-colors" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cột 2: Thông tin -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Thông tin</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white hover:underline transition-colors">Giới thiệu về Ưu Việt</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline transition-colors">Ngành học du học Đài Loan</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline transition-colors">Luyện thi TOCFL</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline transition-colors">Trường học Đài Loan</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline transition-colors">Kinh nghiệm du học</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 3: Dịch vụ -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Dịch vụ</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white hover:underline transition-colors">Tư vấn hồ sơ du học</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline transition-colors">Dịch vụ chứng thực hồ sơ</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline transition-colors">Viết hồ sơ học bổng</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline transition-colors">Chính sách bảo mật</a></li>
+                        <li><a href="#" class="hover:text-white hover:underline transition-colors">Điều khoản dịch vụ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 4: Nhận thông báo -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Nhận thông báo</h3>
+                    <p class="mb-4 text-sm" style="color: white !important;">Đăng ký để nhận thông tin học bổng và các chương trình mới nhất.</p>
+                    <form action="#">
+                        <div class="flex">
+                            <input type="email" placeholder="Email của bạn" class="w-full px-4 py-2 text-slate-800 bg-slate-100 border border-transparent rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-r-md hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="mt-6 pt-6 border-t border-slate-700">
+                        <p class="text-white font-semibold" style="color: white !important;">Thời gian làm việc</p>
+                        <p class="text-sm" style="color: white !important;">T2 - T6: 8:30 AM - 5:30 PM</p>
+                    </div>
+                </div>
+
+            </div>
+            <div class="container mx-auto px-6 py-6">
+                <div class="flex flex-col items-center justify-between sm:flex-row">
+                    <p class="text-sm text-center sm:text-left mb-4 sm:mb-0" style="color: white !important;">
+                        Copyright © 2023 Du Học Ơn Việt. All Rights Reserved
+                    </p>
+                    <div class="flex items-center space-x-3 bg-slate-800 p-3 rounded-lg">
+                        <div class="text-blue-400">
+                            <i class="fas fa-headset text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400">Tư vấn miễn phí</span>
+                            <a href="tel:0988901699" class="block text-white font-bold tracking-wider hover:text-blue-400 transition-colors">0988 901 699</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phần Copyright -->
+
+    </footer>
+
+    <div id="contactModal" class="fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center p-4 z-50 hidden">
+        <div class="relative bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+
+            <!-- Header của Modal -->
+            <div class="popup-header">
+                <h2 class="popup-title" style="font-size: 32px;">Liên hệ Tư vấn</h2>
+                <!-- Nút đóng modal -->
+                <button onclick="closeModal()" class="absolute top-4 right-4 bg-white/20 rounded-full p-2 z-10 hover:bg-white/40 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Nội dung Form (có thể cuộn) -->
+            <div class="popup-form overflow-y-auto">
+                <form id="contactForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+                        <!-- Cột trái -->
+                        <div>
+                            <div class="form-group">
+                                <label for="fullName" class="form-label">Họ và tên:</label>
+                                <input type="text" id="fullName" name="fullName" class="form-input" placeholder="Nhập họ và tên của bạn" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactInfo" class="form-label">Số điện thoại / Email:</label>
+                                <input type="text" id="contactInfo" name="contactInfo" class="form-input" placeholder="Nhập số điện thoại hoặc email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address" class="form-label">Địa chỉ:</label>
+                                <input type="text" id="address" name="address" class="form-input" placeholder="Nhập địa chỉ của bạn">
+                            </div>
+                        </div>
+                        <!-- Cột phải -->
+                        <div>
+                            <label class="form-label">Dịch vụ cần tư vấn:</label>
+                            <div class="radio-group mt-0 pt-1">
+                                <div class="radio-option">
+                                    <input type="radio" id="97" name="service" value="97" required><label for="97">Săn học bổng du học</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="118" name="service" value="118"><label for="118">Hệ ngôn ngữ ngắn hạn</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="109" name="service" value="109"><label for="109">Hệ chuyên ban quốc tế</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="110" name="service" value="110"><label for="110">Hệ vừa học vừa làm</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="119" name="service" value="119"><label for="119">Hệ đại học tự túc</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="120" name="service" value="120"><label for="120">Hệ dự bị Đại học (1+4)</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="98" name="service" value="98"><label for="98">Hệ sau đại học</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <!-- Thay class "form-button" thành "submit-btn" -->
+                        <button type="submit" class="submit-btn" id="btnSendContact">
+                            <span>Gửi Liên hệ</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modal handling
+            const contactModal = document.getElementById('contactModal');
+            const handleModalClose = () => contactModal?.classList.add('hidden');
+            const handleModalOpen = () => contactModal?.classList.remove('hidden');
+
+            // Close modal on escape key or outside click
+            const handleModalEvents = (event) => {
+                if (event.type === 'keydown' && event.key === 'Escape' ||
+                    event.type === 'click' && event.target === contactModal) {
+                    handleModalClose();
+                }
+            };
+
+            document.addEventListener('keydown', handleModalEvents);
+            contactModal?.addEventListener('click', handleModalEvents);
+
+            // Menu handling
+            const menuItems = document.querySelectorAll('.menu-item');
+            const currentPath = window.location.pathname.toLowerCase();
+
+            const setMenuItemColor = (item, isActive) => {
+                item.style.color = isActive ? '#2563eb' : '#4B5563';
+            };
+
+            const setActiveMenuItem = (activeItem) => {
+                menuItems.forEach(item => {
+                    const isActive = item === activeItem;
+                    item.classList.toggle('active', isActive);
+                    setMenuItemColor(item, isActive);
+                });
+            };
+
+            const handleMenuHover = (item, isEntering) => {
+                if (!item.classList.contains('active')) {
+                    setMenuItemColor(item, isEntering);
+                    const activeItem = document.querySelector('.menu-item.active');
+                    if (activeItem) setMenuItemColor(activeItem, !isEntering);
+                }
+            };
+
+            // Initialize and attach menu event listeners
+            menuItems.forEach((item, index) => {
+                const href = item.getAttribute('href')?.toLowerCase();
+                if (!href) return;
+
+                // Set initial active state
+                if (
+                    (currentPath !== '/' && href !== '#' && currentPath.includes(href))) {
+                    setActiveMenuItem(item);
+                }
+
+                // Attach event listeners
+                item.addEventListener('click', () => setActiveMenuItem(item));
+                item.addEventListener('mouseenter', () => handleMenuHover(item, true));
+                item.addEventListener('mouseleave', () => handleMenuHover(item, false));
+
+                // Handle submenu interactions
+                const group = item.closest('.group');
+                const submenu = group?.querySelector('.absolute');
+                if (submenu) {
+                    submenu.addEventListener('mouseenter', () => handleMenuHover(item, true));
+                    submenu.addEventListener('mouseleave', () => handleMenuHover(item, false));
+                }
+            });
+
+            // Expose modal functions globally
+            window.openModal = handleModalOpen;
+            window.closeModal = handleModalClose;
+
+                const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.toggle('fa-bars');
+                    icon.classList.toggle('fa-times');
+                });
+
+                // Handle mobile dropdown menus
+                const mobileDropdownToggles = document.querySelectorAll('.mobile-menu-toggle');
+                mobileDropdownToggles.forEach(toggle => {
+                    toggle.addEventListener('click', () => {
+                        const submenu = toggle.nextElementSibling;
+                        const icon = toggle.querySelector('i');
+
+                        // Close other submenus
+                        mobileDropdownToggles.forEach(otherToggle => {
+                            if (otherToggle !== toggle) {
+                                otherToggle.nextElementSibling.classList.remove('open');
+                                otherToggle.querySelector('i').classList.remove('rotate-180');
+                            }
+                        });
+
+                        // Toggle the current submenu
+                        submenu.classList.toggle('open');
+                        icon.classList.toggle('rotate-180');
+                    });
+                });
+
+
+
+                    const form = document.getElementById("contactForm");
+            if (!form) return;
+
+            form.addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const formData = new FormData(form);
+
+                const data = {
+                    fullName: formData.get("fullName"),
+                    contactInfo: formData.get("contactInfo"),
+                    address: formData.get("address"),
+                    service: formData.get("service")
+                };
+
+                try {
+                    const res = await fetch("/Contact/SaveContact", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(data)
+                    });
+
+                    if (!res.ok) throw new Error("Submit failed");
+
+                    closeModal(); // hàm đã có sẵn
+
+                    form.reset();
+                }
+                catch (err) {
+                    alert("Gửi không thành công, vui lòng thử lại!");
+                    console.error(err);
+                }
+            });
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

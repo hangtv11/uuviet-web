@@ -1,0 +1,87 @@
+﻿
+
+
+/* Căn chỉnh sidebar ngang hàng với main content */
+.row {
+    display: flex;
+    align-items: flex-start; /* Đảm bảo hai phần này ngang hàng */
+}
+
+/* Main content */
+.main-content {
+    padding: 20px;
+}
+
+.question {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #2a2727;
+}
+
+.answers {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.answer {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 5px 0;
+    cursor: pointer;
+    background-color: white;
+    transition: background-color 0.3s;
+}
+
+    .answer.selected {
+        background-color: #007bff;
+        color: white;
+    }
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+    button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+
+p {
+    font-size: 19px;
+    color: #2a2727;
+    line-height: 1.6;
+    max-width: 80%;
+    margin: 10px auto;
+    text-align: justify;
+}
+.exam-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Khoảng cách giữa các mục */
+}
+
+    .exam-list p {
+        position: relative;
+        padding-left: 20px; /* Để tạo khoảng trống cho biểu tượng */
+        margin: 0;
+    }
+
+        .exam-list p::before {
+            content: "•"; /* Dấu chấm tròn giống danh sách */
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.2em;
+            color: #333; /* Màu của dấu chấm */
+        }

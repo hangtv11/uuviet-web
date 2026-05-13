@@ -1,0 +1,205 @@
+﻿let quill = null;
+
+document.addEventListener("DOMContentLoaded", () => {
+    const openModalBtn = document.getElementById('openModalBtn');
+    const postConfigModal = document.getElementById('postConfigModal');
+    const modalContent = document.getElementById('modalContent');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const saveChangesBtn = document.getElementById('saveChangesBtn');
+
+    // DOM cho upload ảnh
+    const imageUploader = document.getElementById('imageUploader');
+    const coverImageInput = document.getElementById('coverImage');
+    const imagePreview = document.getElementById('imagePreview');
+    const imageUploadPrompt = document.getElementById('imageUploadPrompt');
+    const removeImageBtn = document.getElementById('removeImageBtn');
+
+    // DOM cho Toast
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    const toastClose = document.getElementById('toast-close');
+
+
+    // Hàm hiển thị toast
+    const showToast = (message) => {
+        toastMessage.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+            toast.classList.add('hidden');
+            toast.classList.remove('flex');
+        }, 3000); // Tự động ẩn sau 3 giây
+    };
+
+    toastClose.addEventListener('click', () => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+    });
+
+    // Hàm để mở modal
+    const openModal = () => {
+        postConfigModal.classList.remove('hidden');
+        postConfigModal.classList.add('flex');
+        modalContent.classList.remove('modal-scale-leave');
+        modalContent.classList.add('modal-scale-enter');
+        initializeQuill();
+    }
+    // Hàm để đóng modal
+    const closeModal = () => {
+        modalContent.classList.remove('modal-scale-enter');
+        modalContent.classList.add('modal-scale-leave');
+        setTimeout(() => {
+            postConfigModal.classList.add('hidden');
+            postConfigModal.classList.remove('flex');
+        }, 200); // Thời gian khớp với animation
+    };
+
+    // Gán sự kiện
+    openModalBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+
+    // Đóng modal khi click bên ngoài
+    //postConfigModal.addEventListener('click', (event) => {
+    //    if (event.target === postConfigModal) {
+    //        closeModal();
+    //    }
+    //});
+
+    // Đóng modal khi nhấn phím Escape
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !postConfigModal.classList.contains('hidden')) {
+            closeModal();
+        }
+    });
+
+    // Xử lý sự kiện upload ảnh
+    imageUploader.addEventListener('click', () => coverImageInput.click());
+
+    coverImageInput.addEventListener('change', function (event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                imagePreview.src = e.target.result;
+                imagePreview.classList.remove('hidden');
+                imageUploadPrompt.classList.add('hidden');
+                removeImageBtn.classList.remove('hidden');
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    removeImageBtn.addEventListener('click', (e) => {
+        e.stopPropagation(); // Ngăn sự kiện click vào imageUploader
+        coverImageInput.value = ''; // Xóa file đã chọn
+        imagePreview.src = '';
+        imagePreview.classList.add('hidden');
+        imageUploadPrompt.classList.remove('hidden');
+        removeImageBtn.classList.add('hidden');
+    });
+
+    // Xử lý sự kiện lưu
+    saveChangesBtn.addEventListener('click', async () => {
+        const postData = {
+            title: document.getElementById('postTitle').value,
+            status: document.getElementById('postStatus').value,
+            group: document.getElementById('postGroup').value,
+            startDate: document.getElementById('startDate').value,
+            endDate: document.getElementById('endDate').value,
+            coverImage: coverImageInput.files[0] ? coverImageInput.files[0].name : 'Không có ảnh',
+            content: editorInstance.getData(),
+        };
+
+        // Kiểm tra các trường bắt buộc
+        if (!postData.title || !postData.startDate) {
+            showToast('Vui lòng điền các trường bắt buộc (*)');
+            // Thêm hiệu ứng rung cho các trường trống
+            if (!postData.title) document.getElementById('postTitle').classList.add('animate-pulse', 'ring-2', 'ring-red-500');
+            if (!postData.startDate) document.getElementById('startDate').classList.add('animate-pulse', 'ring-2', 'ring-red-500');
+            setTimeout(() => {
+                document.getElementById('postTitle').classList.remove('animate-pulse', 'ring-2', 'ring-red-500');
+                document.getElementById('startDate').classList.remove('animate-pulse', 'ring-2', 'ring-red-500');
+            }, 1000)
+            return;
+        }
+
+        console.log('Dữ liệu đã lưu:', postData);
+        showToast(`Đã lưu bài viết: "${postData.title}"`);
+        closeModal();
+    });
+
+    // Logic để chuyển đổi dark mode (ví dụ)
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+    }
+
+    // Hàm xử lý upload ảnh tùy chỉnh cho Quill
+    function selectLocalImage() {
+        const input = document.createElement('input');
+        input.setAttribute('type', 'file');
+        input.setAttribute('accept', 'image/*');
+        input.click();
+
+        input.onchange = async () => {
+            const file = input.files[0];
+            if (!file || !/^image\//.test(file.type)) {
+                showToast('Chỉ có thể tải lên tệp hình ảnh.', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('upload', file);
+
+            try {
+                const res = await fetch('/admin/news/UploadImage', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json(); // { url: "link ảnh" }
+
+                if (!data.url) throw new Error('Upload thất bại');
+
+                const range = quill.getSelection(true);
+                const imageEmbed = `
+<img src="${data.url}" style="max-width:100%; height:auto;">`;
+                quill.clipboard.dangerouslyPasteHTML(range.index, imageEmbed);
+                quill.setSelection(range.index + 1);
+            } catch (err) {
+                console.error(err);
+                showToast('Upload ảnh thất bại.', 'error');
+            }
+        };
+    }
+    Quill.register('modules/imageResize', window.ImageResize.default);
+
+    function initializeQuill() {
+        if (!quill) {
+            const toolbarOptions = [
+                [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                [{ 'font': [] }],
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ 'color': [] }, { 'background': [] }],
+                [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                [{ 'align': [] }],
+                ['link', 'image', 'video'],
+                ['clean']
+            ];
+
+            quill = new Quill('#editor-container', {
+                modules: {
+                    toolbar: toolbarOptions,
+                    imageResize: {
+                        parchment: Quill.import("parchment")
+                    }
+                },
+                theme: 'snow',
+                placeholder: 'Bắt đầu viết điều gì đó tuyệt vời...'
+            });
+
+            // Override image handler
+            quill.getModule('toolbar').addHandler('image', selectLocalImage);
+        }
+    }
+});
